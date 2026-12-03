@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zaika Express - order food from the best restaurants near you.">
+<title>Zaika Express | Food Delivery App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- HEADER / NAV -->
+<header class="site-header">
+  <a class="brand" href="#top" id="top">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#d1411c"/><path d="M10 22h16a8 8 0 0 0-16 0zM9 25h18v2H9z" fill="#fff"/></svg>
+    <span>Zaika Express</span>
+  </a>
+  <input type="checkbox" id="nav-toggle" class="sr-only">
+  <label for="nav-toggle" class="burger" aria-label="Toggle navigation menu"><span></span><span></span><span></span></label>
+  <nav aria-label="Primary navigation">
+    <ul>
+      <li><a href="#featured">Featured</a></li>
+      <li class="dropdown">
+        <a href="#menu" aria-haspopup="true">Menu &#9662;</a>
+        <ul class="dropdown-menu">
+          <li><a href="#menu">Pizza</a></li>
+          <li><a href="#menu">Burgers</a></li>
+          <li><a href="#menu">Biryani</a></li>
+          <li><a href="#menu">Desserts</a></li>
+        </ul>
+      </li>
+      <li><a href="#restaurants">Restaurants</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-sm" href="#signup">Sign up</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="eyebrow">Free delivery on your first order</p>
+    <h1 id="hero-title">Hot, fresh food at your door in 30 minutes</h1>
+    <p>Pizza, burgers, biryani and desserts from 500+ top restaurants near you.</p>
+    <a class="btn" href="#menu">Order Now</a>
+    <a class="btn btn-ghost" href="#restaurants">Browse Restaurants</a>
+  </div>
+  <img src="images/hero.svg" alt="Colourful illustration of a plate of food on a sunset background" width="1200" height="600">
+</section>
+
+<!-- FEATURED ITEMS -->
+<section class="section" id="featured" aria-labelledby="feat-title">
+  <h2 id="feat-title">Featured Items</h2>
+  <p class="sub">Our customers' favourites this week</p>
+  <div class="grid grid-4">
+    <article class="card">
+      <span class="badge">Bestseller</span>
+      <img src="images/pizza.svg" alt="Margherita pizza topped with basil and cheese" loading="lazy">
+      <div class="card-body"><h3>Margherita Pizza</h3><p>Classic cheese and basil.</p><p class="price">&#8377;249</p></div>
+    </article>
+    <article class="card">
+      <span class="badge">New</span>
+      <img src="images/burger.svg" alt="Double patty burger with lettuce and tomato" loading="lazy">
+      <div class="card-body"><h3>Double Smash Burger</h3><p>Two patties, secret sauce.</p><p class="price">&#8377;199</p></div>
+    </article>
+    <article class="card">
+      <span class="badge">Chef's pick</span>
+      <img src="images/biryani.svg" alt="Hyderabadi chicken biryani with herbs" loading="lazy">
+      <div class="card-body"><h3>Hyderabadi Biryani</h3><p>Slow cooked with saffron.</p><p class="price">&#8377;299</p></div>
+    </article>
+    <article class="card">
+      <span class="badge">Sweet</span>
+      <img src="images/dessert.svg" alt="Chocolate lava cake with pink cream" loading="lazy">
+      <div class="card-body"><h3>Choco Lava Cake</h3><p>Warm, gooey centre.</p><p class="price">&#8377;129</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- MENU WITH CATEGORY FILTERS + SIDEBAR -->
+<section class="section alt" id="menu" aria-labelledby="menu-title">
+  <h2 id="menu-title">Explore the Menu</h2>
+  <p class="sub">Pick a category to filter the dishes</p>
+  <div class="menu-layout">
+    <aside class="filters" aria-label="Filters">
+      <h3>Filters</h3>
+      <form action="#" method="get">
+        <fieldset><legend>Diet</legend>
+          <label><input type="checkbox" name="diet" value="veg"> Pure Veg</label>
+          <label><input type="checkbox" name="diet" value="nonveg"> Non-Veg</label>
+        </fieldset>
+        <fieldset><legend>Rating</legend>
+          <label><input type="radio" name="rating" value="4"> 4.0 &amp; above</label>
+          <label><input type="radio" name="rating" value="3"> 3.0 &amp; above</label>
+        </fieldset>
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option>Popularity</option><option>Price: low to high</option><option>Price: high to low</option>
+        </select>
+      </form>
+    </aside>
+
+    <div class="menu-wrap">
+      <input type="radio" name="cat" id="c-all" class="tab sr-only" checked>
+      <input type="radio" name="cat" id="c-pizza" class="tab sr-only">
+      <input type="radio" name="cat" id="c-burger" class="tab sr-only">
+      <input type="radio" name="cat" id="c-biryani" class="tab sr-only">
+      <input type="radio" name="cat" id="c-dessert" class="tab sr-only">
+      <div class="chips" role="group" aria-label="Category filters">
+        <label for="c-all">All</label><label for="c-pizza">Pizza</label><label for="c-burger">Burgers</label><label for="c-biryani">Biryani</label><label for="c-dessert">Desserts</label>
+      </div>
+      <div class="grid grid-3 menu-grid">
+        <article class="card" data-c="pizza"><img src="images/pizza.svg" alt="Farmhouse pizza with vegetables" loading="lazy"><div class="card-body"><h3>Farmhouse Pizza</h3><p>Veg &bull; 4.5 &#9733;</p><p class="price">&#8377;329</p></div></article>
+        <article class="card" data-c="pizza"><img src="images/pizza.svg" alt="Pepperoni pizza with red slices" loading="lazy"><div class="card-body"><h3>Pepperoni Pizza</h3><p>Non-veg &bull; 4.3 &#9733;</p><p class="price">&#8377;379</p></div></article>
+        <article class="card" data-c="burger"><img src="images/burger.svg" alt="Crispy paneer burger" loading="lazy"><div class="card-body"><h3>Paneer Crunch Burger</h3><p>Veg &bull; 4.2 &#9733;</p><p class="price">&#8377;169</p></div></article>
+        <article class="card" data-c="burger"><img src="images/burger.svg" alt="Spicy chicken burger" loading="lazy"><div class="card-body"><h3>Spicy Chicken Burger</h3><p>Non-veg &bull; 4.4 &#9733;</p><p class="price">&#8377;189</p></div></article>
+        <article class="card" data-c="biryani"><img src="images/biryani.svg" alt="Veg dum biryani in a bowl" loading="lazy"><div class="card-body"><h3>Veg Dum Biryani</h3><p>Veg &bull; 4.1 &#9733;</p><p class="price">&#8377;219</p></div></article>
+        <article class="card" data-c="biryani"><img src="images/biryani.svg" alt="Mutton biryani with boiled egg" loading="lazy"><div class="card-body"><h3>Mutton Biryani</h3><p>Non-veg &bull; 4.6 &#9733;</p><p class="price">&#8377;349</p></div></article>
+        <article class="card" data-c="dessert"><img src="images/dessert.svg" alt="Brownie with ice cream" loading="lazy"><div class="card-body"><h3>Brownie Sundae</h3><p>Veg &bull; 4.7 &#9733;</p><p class="price">&#8377;149</p></div></article>
+        <article class="card" data-c="dessert"><img src="images/dessert.svg" alt="Gulab jamun in sugar syrup" loading="lazy"><div class="card-body"><h3>Gulab Jamun (4 pcs)</h3><p>Veg &bull; 4.5 &#9733;</p><p class="price">&#8377;99</p></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section class="section" id="restaurants" aria-labelledby="rest-title">
+  <h2 id="rest-title">Popular Restaurants</h2>
+  <p class="sub">Handpicked places loved by your neighbours</p>
+  <div class="grid grid-3">
+    <article class="card rest">
+      <img src="images/r1.svg" alt="Green Bowl restaurant food spread" loading="lazy">
+      <div class="card-body"><h3>Green Bowl Kitchen</h3>
+        <ul class="meta"><li>&#9733; 4.6</li><li>25 min</li><li>&#8377;300 for two</li></ul>
+        <p>Healthy bowls, salads, wraps</p></div>
+    </article>
+    <article class="card rest">
+      <img src="images/r2.svg" alt="Blue Tandoor restaurant platter" loading="lazy">
+      <div class="card-body"><h3>Blue Tandoor</h3>
+        <ul class="meta"><li>&#9733; 4.4</li><li>35 min</li><li>&#8377;500 for two</li></ul>
+        <p>North Indian, kebabs, biryani</p></div>
+    </article>
+    <article class="card rest">
+      <img src="images/r3.svg" alt="Slice House pizzeria pizza" loading="lazy">
+      <div class="card-body"><h3>Slice House</h3>
+        <ul class="meta"><li>&#9733; 4.5</li><li>30 min</li><li>&#8377;400 for two</li></ul>
+        <p>Wood-fired pizza and pasta</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section alt" id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How It Works</h2>
+  <ol class="steps">
+    <li><strong>Choose</strong> your favourite restaurant or dish.</li>
+    <li><strong>Order</strong> with a few taps and pay securely.</li>
+    <li><strong>Track</strong> your rider live on the map.</li>
+    <li><strong>Enjoy</strong> hot food at your doorstep.</li>
+  </ol>
+</section>
+
+<!-- FAQ ACCORDION -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently Asked Questions</h2>
+  <div class="faq">
+    <details open><summary>How fast is the delivery?</summary><p>Most orders arrive within 30-40 minutes depending on distance and traffic.</p></details>
+    <details><summary>What payment methods are accepted?</summary><p>UPI, cards, net banking, wallets and cash on delivery.</p></details>
+    <details><summary>Can I cancel my order?</summary><p>Yes, you can cancel before the restaurant starts preparing your food.</p></details>
+  </div>
+</section>
+
+<!-- SIGN UP FORM -->
+<section class="section alt" id="signup" aria-labelledby="signup-title">
+  <h2 id="signup-title">Get the App Link</h2>
+  <p class="sub">Sign up and get &#8377;100 off your first order</p>
+  <form class="form" action="#" method="post">
+    <label for="name">Full name</label>
+    <input type="text" id="name" name="name" placeholder="e.g. Harshit Sharma" required>
+    <label for="email">Email address</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+    <label for="phone">Phone number</label>
+    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+    <label for="city">City</label>
+    <select id="city" name="city" required>
+      <option value="">Select your city</option><option>Gurugram</option><option>Delhi</option><option>Noida</option><option>Other</option>
+    </select>
+    <label for="msg">Message (optional)</label>
+    <textarea id="msg" name="msg" rows="3" placeholder="Any request for us?"></textarea>
+    <button type="submit" class="btn">Sign Up</button>
+  </form>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div><strong>Zaika Express</strong><p>Delivering happiness since 2026.</p></div>
+    <ul>
+      <li><a href="mailto:hello@zaikaexpress.example">hello@zaikaexpress.example</a></li>
+      <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+    </ul>
+    <ul class="social" aria-label="Social media links">
+      <li><a href="#top" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-1 .3-1.5 1.6-1.5H17V1h-2.6C11.200 1 10 2.800 10 5.500V8H7.500v3.500H10V23h4V11.500h2.700L17 8z"/></svg></a></li>
+      <li><a href="#top" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg></a></li>
+      <li><a href="#top" aria-label="X (Twitter)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l7.500 10L3 21h2l6-6.500L16 21h5l-8-10.700L20 3h-2l-5.500 6L8 3z"/></svg></a></li>
+    </ul>
+  </div>
+  <p class="copy">&copy; 2026 Zaika Express. Student capstone project - Web Dev I.</p>
+</footer>
+</body>
+</html>
